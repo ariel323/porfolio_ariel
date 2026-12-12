@@ -89,7 +89,14 @@ NAVIGATION MENU
   color: var(--color-primary);
 }
 
-/* Resume button in nav */
+/* Resume downloads in nav */
+.header__resume-links {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  flex-wrap: wrap;
+}
+
 .header__resume-btn {
   display: inline-flex;
   align-items: center;
