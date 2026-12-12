@@ -12,6 +12,9 @@ export class I18n {
   }
 
   detectLanguage(): Language {
+    if (document.documentElement.dataset.seoPage === "true") {
+      return document.documentElement.lang === "es" ? "es" : "en";
+    }
     const stored = localStorage.getItem(I18n.STORAGE_KEY);
     if (stored === "es" || stored === "en") {
       return stored;

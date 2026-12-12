@@ -71,3 +71,23 @@ npm run dev -- --host 0.0.0.0
 
 Nota: Si no puedes conectar, verifica que tu PC y el móvil estén en la misma red Wi‑Fi y que el firewall permita conexiones al puerto 5173.
 
+
+## SEO y publicación
+
+El build genera HTML estático indexable en la raíz (inglés), `/es/` (español)
+y páginas de proyectos en ambos idiomas, con canonical, hreflang, Open Graph,
+JSON-LD y sitemap automáticamente actualizado. La URL canónica es
+https://porfolio-ariel.vercel.app/.
+
+- Ejecutar `npm run build` y `npm run preview` para verificar rutas.
+- En Google Search Console, agregar la propiedad de prefijo URL
+  `https://porfolio-ariel.vercel.app/`, verificar titularidad y enviar
+  `https://porfolio-ariel.vercel.app/sitemap.xml`.
+- Solicitar indexación de la portada y `/es/` mediante inspección de URL.
+- En Bing Webmaster Tools, importar la propiedad verificada o verificarla
+  independientemente y enviar el mismo sitemap.
+- Incluir la URL canónica en LinkedIn y en el perfil de GitHub.
+- Las páginas de proyectos privadas solo deben describir información
+  autorizada para publicación, sin código, credenciales ni detalles internos.
+
+La indexación y el ranking dependen de cada buscador; no son garantizados.

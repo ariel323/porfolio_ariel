@@ -48,7 +48,7 @@ export class UIComponents {
     const titleHighlight =
       container.querySelector<HTMLElement>("#profile-title");
     if (titleHighlight) {
-      this.createTypingEffect(titleHighlight, profile.title);
+      titleHighlight.textContent = i18n.getLanguage() === "es" ? "Desarrollador Full Stack" : "Full Stack Developer";
     }
 
     const taglineElement =
@@ -882,7 +882,7 @@ export class UIComponents {
     return `
       <article class="project-card fade-in-up ${index === 0 ? "project-card--featured" : "project-card--standard"}" data-category="${project.category}">
         <div class="project-card__image-wrapper">
-          <img src="${project.image}" alt="${this.resolveContent(project.title)}" class="project-card__image" />
+          <img src="${project.image}" alt="${this.resolveContent(project.title)}" class="project-card__image" loading="lazy" decoding="async" />
           <div class="project-card__overlay">
             <span class="category-badge">${formattedCategory}</span>
             ${formattedDate ? `<span class="project-card__date">${formattedDate}</span>` : ""}
@@ -890,13 +890,14 @@ export class UIComponents {
         </div>
         <div class="project-card__content">
           <header class="project-card__header">
-            <h3 class="project-card__title">${this.resolveContent(project.title)}</h3>
+            <h3 class="project-card__title"><a href="${i18n.getLanguage() === "es" ? "/es" : ""}/projects/${project.id}/">${this.resolveContent(project.title)}</a></h3>
             <p class="project-card__intro">${this.resolveContent(project.shortDescription)}</p>
           </header>
           <div class="tech-tags">${techBadges}</div>
           ${stats}
           ${dockerInfo}
           <div class="project-card__links">
+            <a class="btn btn--secondary" href="${i18n.getLanguage() === "es" ? "/es" : ""}/projects/${project.id}/">${i18n.getLanguage() === "es" ? "Ver proyecto" : "View project"} →</a>
             ${demoButton}
             <a href="${project.repoUrl}" target="_blank" class="btn btn--secondary">
               <span>💻</span> ${i18n.t("sections.projects.links.code")}
@@ -1109,28 +1110,6 @@ renderExperience(): void {
     });
 
     this.renderProjects();
-  }
-
-  /**
-   * Create typing effect for text
-   */
-  private createTypingEffect(
-    element: HTMLElement,
-    text: string,
-    speed: number = 100
-  ): void {
-    element.textContent = "";
-    let index = 0;
-
-    const type = () => {
-      if (index < text.length) {
-        element.textContent += text.charAt(index);
-        index++;
-        setTimeout(type, speed);
-      }
-    };
-
-    setTimeout(type, 500);
   }
 
   /**

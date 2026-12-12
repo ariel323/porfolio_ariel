@@ -1,6 +1,6 @@
 import { ProjectsManager } from "@components/ProjectsManager";
 import { GitHubAPI } from "@utils/GitHubAPI";
-import { ParticlesSystem } from "@components/ParticlesSystem";
+import type { ParticlesSystem } from "@components/ParticlesSystem";
 import { AnimationsController } from "@components/AnimationsController";
 import { UIComponents } from "@components/UIComponents";
 import { ExperienceTimeline } from "@components/ExperienceTimeline";
@@ -33,12 +33,12 @@ class Portfolio {
       window.scrollTo(0, 0);
 
       // Show loading state
-      this.showLoader();
+      // Show crawlable content immediately; loading is non-blocking.
 
       // Load data
       await this.projectsManager.loadData();
       // Initialize particles background
-      this.initParticles();
+      void this.initParticles();
 
       // Render all components
       await this.renderComponents();
@@ -59,6 +59,7 @@ class Portfolio {
       this.loadGitHubData();
     } catch (error) {
       console.error("❌ Error initializing portfolio:", error);
+      this.hideLoader();
       this.showError("Failed to load portfolio. Please refresh the page.");
     }
   }
@@ -66,7 +67,9 @@ class Portfolio {
   /**
    * Initialize particles system
    */
-  private initParticles(): void {
+  private async initParticles(): Promise<void> {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    await new Promise<void>((resolve) => setTimeout(resolve, 250));
     const container = document.getElementById("particles-container");
     if (!container) {
       
@@ -74,9 +77,10 @@ class Portfolio {
     }
 
     try {
+      const { ParticlesSystem } = await import("@components/ParticlesSystem");
       this.particlesSystem = new ParticlesSystem({
         container,
-        particleCount: 100,
+        particleCount: window.innerWidth < 768 ? 40 : 100,
         particleColor: 0xf59e0b,
         particleSize: 2,
         connectionDistance: 120,
@@ -313,16 +317,6 @@ private async loadGitHubData(): Promise<void> {
   }
 
   /**
-   * Show loader
-   */
-  private showLoader(): void {
-    const loader = document.getElementById("loader");
-    if (loader) {
-      loader.style.display = "flex";
-    }
-  }
-
-  /**
    * Hide loader
    */
   private hideLoader(): void {
@@ -354,21 +348,11 @@ private async loadGitHubData(): Promise<void> {
     const langToggle = document.getElementById("lang-toggle");
     const langLabel = document.getElementById("lang-label");
 
-    if (langToggle) {
-      langToggle.addEventListener("click", () => {
-        i18n.toggleLanguage();
-        if (langLabel) {
-          langLabel.textContent = i18n.getLanguage().toUpperCase();
-        }
-        this.updateHtmlLang();
-        window.location.reload();
-      });
+    const next = i18n.getLanguage() === "es" ? "en" : "es";
+    if (langToggle instanceof HTMLAnchorElement) {
+      langToggle.href = next === "es" ? "/es/" : "/";
     }
-
-    // Set initial label
-    if (langLabel) {
-      langLabel.textContent = i18n.getLanguage().toUpperCase();
-    }
+    if (langLabel) langLabel.textContent = next.toUpperCase();
 
     this.updateHtmlLang();
   }
