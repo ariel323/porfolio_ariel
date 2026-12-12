@@ -58,10 +58,22 @@
         <a class="header__menu__link" href="#projects" data-i18n="nav.projects">Projects</a>
         <a class="header__menu__link" href="#skills" data-i18n="nav.skills">Skills</a>
         <a class="header__menu__link" href="#contact" data-i18n="nav.contact">Contact</a>
-        <div class="header__resume-links" role="group" aria-label="CV downloads" data-i18n-attr="aria-label:nav.resume">
-          <a class="header__resume-btn" href="/assets/CV_Ariel_Almada_ES.pdf" download="CV_Ariel_Almada_ES.pdf" lang="es" aria-label="Descargar currículum en español">CV ES</a>
-          <a class="header__resume-btn" href="/assets/CV_Ariel_Almada_EN.pdf" download="CV_Ariel_Almada_EN.pdf" lang="en" aria-label="Download resume in English">CV EN</a>
-        </div>
+        <details class="header__resume-menu">
+          <summary class="header__resume-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg>
+            <span data-i18n="nav.resume">Resume</span>
+            <svg class="header__resume-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="header__resume-panel">
+            <p class="header__resume-label" data-i18n="nav.resumeChoose">View resume (PDF)</p>
+            <a class="header__resume-option" href="./assets/CV_Ariel_Almada_ES.pdf" target="_blank" rel="noopener noreferrer" lang="es">
+              <span class="header__resume-language">ES</span><span>Español</span><span class="header__resume-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="header__resume-option" href="./assets/CV_Ariel_Almada_EN.pdf" target="_blank" rel="noopener noreferrer" lang="en">
+              <span class="header__resume-language">EN</span><span>English</span><span class="header__resume-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </details>
       </nav>
 
       <!-- Language Switcher -->

@@ -86,6 +86,7 @@ nav: {
        projects: "Proyectos",
        contact: "Contacto",
        resume: "Currículum",
+       resumeChoose: "Ver currículum (PDF)",
      },
     seo: {
       title: "Ariel Almada | Desarrollador Fullstack - Portafolio",
@@ -384,6 +385,7 @@ nav: {
        projects: "Projects",
        contact: "Contact",
        resume: "Resume",
+       resumeChoose: "View resume (PDF)",
      },
     seo: {
       title: "Ariel Almada | Fullstack Developer Portfolio",

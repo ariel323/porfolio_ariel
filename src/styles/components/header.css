@@ -89,12 +89,102 @@ NAVIGATION MENU
   color: var(--color-primary);
 }
 
-/* Resume downloads in nav */
-.header__resume-links {
+/* Resume language selector */
+.header__resume-menu {
+  position: relative;
+}
+
+.header__resume-menu summary {
+  cursor: pointer;
+  list-style: none;
+  gap: 7px;
+}
+
+.header__resume-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.header__resume-chevron {
+  transition: transform var(--transition-fast);
+}
+
+.header__resume-menu[open] .header__resume-chevron {
+  transform: rotate(180deg);
+}
+
+.header__resume-panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  min-width: 220px;
+  padding: 8px;
+  border: 1px solid var(--color-outline-variant);
+  border-radius: 12px;
+  background: var(--header-background);
+  backdrop-filter: blur(24px);
+  box-shadow: var(--shadow-xl);
+}
+
+.header__resume-label {
+  padding: 8px 10px;
+  font-size: 0.7rem;
+  color: var(--color-on-surface-variant);
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.header__resume-option {
   display: flex;
   align-items: center;
-  gap: var(--spacing-xs);
-  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 7px;
+  text-decoration: none;
+  color: var(--color-text-light);
+  font-size: 0.875rem;
+}
+
+.header__resume-option:hover,
+.header__resume-option:focus-visible {
+  background: var(--color-surface-variant);
+  color: var(--color-primary);
+}
+
+.header__resume-language {
+  color: var(--color-primary);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  border: 1px solid var(--color-outline-variant);
+  border-radius: 5px;
+  padding: 3px 6px;
+}
+
+.header__resume-arrow {
+  margin-left: auto;
+  opacity: 0.7;
+}
+
+.header__resume-menu summary:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+  .header__resume-menu {
+    width: 100%;
+  }
+
+  .header__resume-panel {
+    position: static;
+    min-width: 0;
+    margin-top: 8px;
+  }
+
+  .header__menu {
+    overflow-y: auto;
+  }
 }
 
 .header__resume-btn {

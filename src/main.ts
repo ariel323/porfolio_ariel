@@ -154,6 +154,24 @@ private async loadGitHubData(): Promise<void> {
   private setupEventListeners(): void {
     this.setupLanguageToggle();
 
+    const resumeMenu = document.querySelector<HTMLDetailsElement>(".header__resume-menu");
+    if (resumeMenu) {
+      document.addEventListener("click", (event) => {
+        if (event.target instanceof Node && !resumeMenu.contains(event.target)) {
+          resumeMenu.open = false;
+        }
+      });
+      resumeMenu.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && resumeMenu.open) {
+          resumeMenu.open = false;
+          resumeMenu.querySelector("summary")?.focus();
+        }
+      });
+      resumeMenu.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => { resumeMenu.open = false; });
+      });
+    }
+
     // Smooth scroll for navigation
     document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
       anchor.addEventListener("click", (e) => {
