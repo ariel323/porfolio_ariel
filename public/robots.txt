@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://porfolio-ariel.vercel.app/sitemap.xml
+Sitemap: https://arielalmada.is-a.dev/sitemap.xml

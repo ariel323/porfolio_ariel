@@ -77,12 +77,13 @@ Nota: Si no puedes conectar, verifica que tu PC y el móvil estén en la misma r
 El build genera HTML estático indexable en la raíz (inglés), `/es/` (español)
 y páginas de proyectos en ambos idiomas, con canonical, hreflang, Open Graph,
 JSON-LD y sitemap automáticamente actualizado. La URL canónica es
-https://porfolio-ariel.vercel.app/.
+https://arielalmada.is-a.dev/.
+La URL anterior https://porfolio-ariel.vercel.app/ sigue disponible como alias de respaldo.
 
 - Ejecutar `npm run build` y `npm run preview` para verificar rutas.
 - En Google Search Console, agregar la propiedad de prefijo URL
-  `https://porfolio-ariel.vercel.app/`, verificar titularidad y enviar
-  `https://porfolio-ariel.vercel.app/sitemap.xml`.
+  `https://arielalmada.is-a.dev/`, verificar titularidad y enviar
+  `https://arielalmada.is-a.dev/sitemap.xml`.
 - Solicitar indexación de la portada y `/es/` mediante inspección de URL.
 - En Bing Webmaster Tools, importar la propiedad verificada o verificarla
   independientemente y enviar el mismo sitemap.

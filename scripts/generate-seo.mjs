@@ -2,7 +2,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import ts from 'typescript';
 
-const site = 'https://porfolio-ariel.vercel.app';
+const site = 'https://arielalmada.is-a.dev';
 const data = JSON.parse(await readFile('src/data/portfolio-data.json', 'utf8'));
 const source = await readFile('src/utils/translations.ts', 'utf8');
 const js = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText;
